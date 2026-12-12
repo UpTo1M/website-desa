@@ -70,7 +70,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--emas);border-col
 <label for="loginPassword">Kata Sandi</label>
 <input id="loginPassword" type="password" autocomplete="current-password" required>
 <button class="btn" type="submit">Masuk</button>
-<button class="link-btn" type="button" id="forgotBtn">Lupa kata sandi? Kirim email reset</button>
+<button class="link-btn" type="button" id="forgotBtn">Lupa kata sandi? Kirim kode reset</button>
 <p class="msg" id="loginMsg" role="status"></p>
 <p><a href="index.html">Kembali ke Beranda</a></p>
 </form>
@@ -82,7 +82,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--emas);border-col
 <label for="newPassword2">Ulangi Kata Sandi Baru</label>
 <input id="newPassword2" type="password" autocomplete="new-password" required minlength="8">
 <button class="btn" type="submit">Simpan Kata Sandi Baru</button>
-<p class="msg" id="recoveryMsg" role="status"></p>
+<p class="msg" id="recoveryMsg" role="status"></p></form><form class="login-card" id="codeForm" hidden><h1>Reset Kata Sandi dengan Kode</h1><p>Masukkan kode 6 digit dari email Anda, lalu buat kata sandi baru.</p><label for="codeEmail">Email</label><input id="codeEmail" type="email" autocomplete="username" required><label for="codeToken">Kode 6 Digit</label><input id="codeToken" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required><label for="codePassword">Kata Sandi Baru</label><input id="codePassword" type="password" autocomplete="new-password" required minlength="8"><label for="codePassword2">Ulangi Kata Sandi Baru</label><input id="codePassword2" type="password" autocomplete="new-password" required minlength="8"><button class="btn" type="submit">Verifikasi Kode dan Simpan</button><button class="link-btn" type="button" id="codeBackBtn">Kembali ke Masuk</button><p class="msg" id="codeMsg" role="status"></p>
 </form>
 </div>
 <div class="app" id="app">
@@ -218,7 +218,7 @@ const SUPABASE_URL = 'https://bmvqtxgozxfbjffjrnzj.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_9n9V2tPHEesmcbNKNgadeA_10xWH4rp';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit' } });
 let currentUser = null;
-let currentRole = ''; let recoveryPending = /type=recovery/.test(location.hash) || /type=recovery/.test(location.search); function showRecovery() { $('app').classList.remove('open'); $('loginWrap').style.display = 'flex'; $('loginForm').hidden = true; $('recoveryForm').hidden = false; }
+let currentRole = ''; let codeFlowActive = false; let recoveryPending = /type=recovery/.test(location.hash) || /type=recovery/.test(location.search); function showRecovery() { $('app').classList.remove('open'); $('loginWrap').style.display = 'flex'; $('loginForm').hidden = true; $('recoveryForm').hidden = false; $('codeForm').hidden = true; }
 const $ = (id) => document.getElementById(id);
 function el(tag, className, text) { const n = document.createElement(tag); if (className) n.className = className; if (text != null) n.textContent = text; return n; }
 function setMsg(id, text, ok) { const m = $(id); if (!m) return; m.textContent = text || ''; m.className = 'msg ' + (ok ? 'ok' : 'err'); }
@@ -236,15 +236,15 @@ async function fetchRole() {
   if (currentRole === 'editor') { terbitBtn.disabled = true; terbitBtn.title = 'Editor hanya dapat menyimpan draft'; }
 }
 function showApp() { $('loginWrap').style.display = 'none'; $('app').classList.add('open'); }
-function showLogin() { $('app').classList.remove('open'); $('loginWrap').style.display = 'flex'; $('loginForm').hidden = false; $('recoveryForm').hidden = true; }
+function showLogin() { $('app').classList.remove('open'); $('loginWrap').style.display = 'flex'; $('loginForm').hidden = false; $('recoveryForm').hidden = true; $('codeForm').hidden = true; }
 async function enterDashboard() { if (recoveryPending) { showRecovery(); return; } await fetchRole(); showApp(); await refreshAll(); }
 sb.auth.onAuthStateChange(async (event, session) => {
   if (event === 'PASSWORD_RECOVERY') { recoveryPending = true; if (session && session.user) currentUser = session.user; showRecovery(); return; }
-  if (session && session.user) { currentUser = session.user; if (recoveryPending) { showRecovery(); return; } if (!$('app').classList.contains('open')) await enterDashboard(); }
+  if (session && session.user) { currentUser = session.user; if (codeFlowActive) return; if (recoveryPending) { showRecovery(); return; } if (!$('app').classList.contains('open')) await enterDashboard(); }
   else if (event === 'SIGNED_OUT') { currentUser = null; recoveryPending = false; showLogin(); }
 });
 (async () => { if (recoveryPending) showRecovery(); const { data } = await sb.auth.getSession(); if (data.session && data.session.user) { currentUser = data.session.user; if (recoveryPending) { showRecovery(); return; } await enterDashboard(); } })();
-$('loginForm').addEventListener('submit', async (e) => {
+$('codeForm').addEventListener('submit', async (e) => { e.preventDefault(); const email = $('codeEmail').value.trim(); const token = $('codeToken').value.trim(); const p1 = $('codePassword').value; const p2 = $('codePassword2').value; if (p1 !== p2) { setMsg('codeMsg', 'Konfirmasi kata sandi tidak sama.', false); return; } codeFlowActive = true; const { data, error } = await sb.auth.verifyOtp({ email, token, type: 'recovery' }); if (error) { codeFlowActive = false; setMsg('codeMsg', 'Kode salah atau sudah kedaluwarsa. Periksa kembali kode dari email terbaru, lalu coba lagi.', false); return; } const { error: upErr } = await sb.auth.updateUser({ password: p1 }); if (upErr) { codeFlowActive = false; setMsg('codeMsg', 'Kode benar, tetapi kata sandi gagal disimpan: ' + upErr.message + '. Minta kode baru lalu coba lagi.', false); return; } codeFlowActive = false; recoveryPending = false; if (data && data.user) currentUser = data.user; setMsg('codeMsg', 'Kata sandi berhasil diganti. Membuka dashboard...', true); await enterDashboard(); }); $('codeBackBtn').addEventListener('click', () => { codeFlowActive = false; showLogin(); }); $('loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   setMsg('loginMsg', 'Memproses...', true);
   const { data, error } = await sb.auth.signInWithPassword({ email: $('loginEmail').value.trim(), password: $('loginPassword').value });
