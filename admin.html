@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masuk Admin - Gampong Reukih Dayah</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="login-wrap">
+<section class="login-card">
+<h1>Masuk Admin</h1>
+<p>Panel admin Website Gampong Reukih Dayah, Kecamatan Indrapuri, Kabupaten Aceh Besar.</p>
+<p class="note">Catatan: halaman ini masih demo dan belum terhubung ke server. Data masuk tidak dikirim ke mana pun.</p>
+<form id="loginForm">
+<label for="email">Email</label>
+<input id="email" name="email" type="email" placeholder="admin@gampong.id" required>
+<label for="password">Kata Sandi</label>
+<input id="password" name="password" type="password" placeholder="Kata sandi" required>
+<button type="submit">Masuk</button>
+</form>
+<p id="loginMsg" class="note" role="status"></p>
+<p class="note"><a href="index.html">Kembali ke Beranda</a></p>
+</section>
+</main>
+<script>
+document.getElementById('loginForm').addEventListener('submit', function (event) {
+  event.preventDefault();
+  document.getElementById('loginMsg').textContent = 'Demo: login belum terhubung ke server.';
+});
+</script>
+</body>
+</html>
