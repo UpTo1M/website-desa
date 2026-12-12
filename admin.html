@@ -3,31 +3,139 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Masuk Admin - Gampong Reukih Dayah</title>
-<link rel="stylesheet" href="style.css">
+<title>Admin - Gampong Reukih Dayah</title>
+<style>
+:root{--hijau:#0d5c3f;--hijau2:#0a4630;--emas:#d4a017;--bg:#f4f6f4;--kartu:#fff;--teks:#1c2b22;--muted:#5b6b60;--garis:#dde5dd}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--teks)}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login{background:var(--kartu);border:1px solid var(--garis);border-radius:16px;padding:28px;max-width:400px;width:100%;box-shadow:0 10px 30px rgba(13,92,63,.08)}
+.login h1{font-size:20px;color:var(--hijau);margin-bottom:4px}
+.login p{color:var(--muted);font-size:14px;margin-bottom:18px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
+input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--garis);border-radius:10px;font:inherit;background:#fff}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:600}
+.btn{background:var(--hijau);color:#fff;width:100%;margin-top:18px}
+.btn:hover{background:var(--hijau2)}
+.err{color:#b3261e;font-size:13px;margin-top:10px;min-height:16px}
+.demo{margin-top:16px;background:#fbf7e8;border:1px solid #eadf9f;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#6b5a12}
+.app{display:none;min-height:100vh}
+.side{background:var(--hijau2);color:#fff;width:230px;padding:20px 14px;flex-shrink:0}
+.side h2{font-size:15px;margin-bottom:2px}
+.side .peran{font-size:12px;color:#cfe6d8;margin-bottom:18px}
+.side button{display:block;width:100%;text-align:left;background:transparent;color:#e7f3ec;padding:10px 12px;margin-bottom:4px}
+.side button.aktif,.side button:hover{background:rgba(255,255,255,.12)}
+.main{flex:1;padding:22px;max-width:980px}
+.panel{display:none}.panel.aktif{display:block}
+.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:14px;padding:18px;margin-bottom:16px}
+.kartu h3{margin-bottom:10px;color:var(--hijau)}
+.baris{display:flex;gap:10px;flex-wrap:wrap}.baris>*{flex:1;min-width:160px}
+.kecil{width:auto;padding:8px 12px;font-size:13px}
+.hapus{background:#fdecea;color:#b3261e}.terbit{background:#e6f4ea;color:#0d5c3f}
+.item{border:1px solid var(--garis);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+.item b{display:block}.item small{color:var(--muted)}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:#eee;margin-left:6px}
+.badge.ok{background:#e6f4ea;color:#0d5c3f}.badge.wait{background:#fff4d6;color:#8a6d00}
+.angka{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.angka .kartu{text-align:center}.angka b{font-size:26px;color:var(--hijau);display:block}
+@media(max-width:760px){.app{flex-direction:column}.side{width:100%}}
+</style>
 </head>
 <body>
-<main class="login-wrap">
-<section class="login-card">
-<h1>Masuk Admin</h1>
-<p>Panel admin Website Gampong Reukih Dayah, Kecamatan Indrapuri, Kabupaten Aceh Besar.</p>
-<p class="note">Catatan: halaman ini masih demo dan belum terhubung ke server. Data masuk tidak dikirim ke mana pun.</p>
-<form id="loginForm">
-<label for="email">Email</label>
-<input id="email" name="email" type="email" placeholder="admin@gampong.id" required>
-<label for="password">Kata Sandi</label>
-<input id="password" name="password" type="password" placeholder="Kata sandi" required>
-<button type="submit">Masuk</button>
+<div class="login-wrap" id="loginWrap">
+<form class="login" id="loginForm">
+<h1>Admin Gampong Reukih Dayah</h1>
+<p>Masuk untuk mengelola berita, agenda, pengumuman, dan data gampong.</p>
+<label for="user">Nama Pengguna</label>
+<input id="user" autocomplete="username" required>
+<label for="pass">Kata Sandi</label>
+<input id="pass" type="password" autocomplete="current-password" required>
+<button class="btn" type="submit">Masuk</button>
+<p class="err" id="err"></p>
+<div class="demo">Akun contoh (ganti kata sandinya sebelum dipakai resmi):<br>superadmin / superadmin123<br>admin / admin123<br>editor / editor123</div>
 </form>
-<p id="loginMsg" class="note" role="status"></p>
-<p class="note"><a href="index.html">Kembali ke Beranda</a></p>
+</div>
+<div class="app" id="app">
+<aside class="side">
+<h2>Gampong Reukih Dayah</h2>
+<p class="peran" id="peranInfo"></p>
+<button data-panel="dash" class="aktif">Dasbor</button>
+<button data-panel="berita">Berita</button>
+<button data-panel="agenda">Agenda</button>
+<button data-panel="pengumuman">Pengumuman</button>
+<button data-panel="statistik">Statistik</button>
+<button id="keluar">Keluar</button>
+</aside>
+<main class="main">
+<section class="panel aktif" id="panel-dash">
+<div class="angka">
+<div class="kartu"><b id="jBerita">0</b>Berita terbit</div>
+<div class="kartu"><b id="jMenunggu">0</b>Menunggu persetujuan</div>
+<div class="kartu"><b id="jAgenda">0</b>Agenda</div>
+<div class="kartu"><b id="jPengumuman">0</b>Pengumuman</div>
+</div>
+<div class="kartu"><h3>Selamat datang</h3><p>Konten yang disimpan di sini langsung tampil di halaman utama website gampong. Editor menulis berita, Admin dan Super Admin menerbitkannya.</p></div>
+</section>
+<section class="panel" id="panel-berita">
+<div class="kartu"><h3>Tulis Berita</h3>
+<label>Judul</label><input id="bJudul">
+<label>Isi</label><textarea id="bIsi" rows="4"></textarea>
+<button class="btn kecil" id="bSimpan" style="width:auto">Simpan Berita</button></div>
+<div id="bList"></div>
+</section>
+<section class="panel" id="panel-agenda">
+<div class="kartu"><h3>Tambah Agenda</h3>
+<div class="baris"><div><label>Judul Agenda</label><input id="aJudul"></div>
+<div><label>Tanggal</label><input id="aTanggal" type="date"></div></div>
+<label>Keterangan</label><textarea id="aKet" rows="2"></textarea>
+<button class="btn kecil" id="aSimpan" style="width:auto">Simpan Agenda</button></div>
+<div id="aList"></div>
+</section>
+<section class="panel" id="panel-pengumuman">
+<div class="kartu"><h3>Buat Pengumuman</h3>
+<label>Judul</label><input id="pJudul">
+<label>Isi</label><textarea id="pIsi" rows="3"></textarea>
+<button class="btn kecil" id="pSimpan" style="width:auto">Simpan Pengumuman</button></div>
+<div id="pList"></div>
+</section>
+<section class="panel" id="panel-statistik">
+<div class="kartu"><h3>Statistik Gampong</h3>
+<div class="baris"><div><label>Penduduk (jiwa)</label><input id="sPenduduk" type="number"></div>
+<div><label>Kepala Keluarga</label><input id="sKK" type="number"></div></div>
+<div class="baris"><div><label>Luas Wilayah (km2)</label><input id="sLuas"></div>
+<div><label>Jumlah Dusun</label><input id="sDusun" type="number"></div></div>
+<button class="btn kecil" id="sSimpan" style="width:auto">Simpan Statistik</button>
+<p style="margin-top:10px;color:var(--muted);font-size:13px">Angka resmi dari gampong. Kosongkan bila belum ada datanya.</p></div>
 </section>
 </main>
+</div>
 <script>
-document.getElementById('loginForm').addEventListener('submit', function (event) {
-  event.preventDefault();
-  document.getElementById('loginMsg').textContent = 'Demo: login belum terhubung ke server.';
-});
+const AKUN={superadmin:{sandi:"superadmin123",peran:"Super Admin"},admin:{sandi:"admin123",peran:"Admin"},editor:{sandi:"editor123",peran:"Editor"}};
+const KUNCI="rd_site";
+function muat(){try{return JSON.parse(localStorage.getItem(KUNCI))||{berita:[],agenda:[],pengumuman:[],statistik:{}}}catch(e){return{berita:[],agenda:[],pengumuman:[],statistik:{}}}}
+function simpan(d){localStorage.setItem(KUNCI,JSON.stringify(d))}
+let sesi=null,data=muat();
+const $=id=>document.getElementById(id);
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("loginForm").addEventListener("submit",e=>{e.preventDefault();const u=$("user").value.trim().toLowerCase(),p=$("pass").value;const a=AKUN[u];if(!a||a.sandi!==p){$("err").textContent="Nama pengguna atau kata sandi salah.";return}sesi={user:u,peran:a.peran};$("loginWrap").style.display="none";$("app").style.display="flex";$("peranInfo").textContent=u+" - "+a.peran;render()});
+$("keluar").addEventListener("click",()=>{sesi=null;$("app").style.display="none";$("loginWrap").style.display="flex"});
+document.querySelectorAll(".side button[data-panel]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".side button").forEach(x=>x.classList.remove("aktif"));b.classList.add("aktif");document.querySelectorAll(".panel").forEach(x=>x.classList.remove("aktif"));$("panel-"+b.dataset.panel).classList.add("aktif")}));
+function bolehTerbit(){return sesi&&(sesi.peran==="Admin"||sesi.peran==="Super Admin")}
+$("bSimpan").addEventListener("click",()=>{const j=$("bJudul").value.trim(),i=$("bIsi").value.trim();if(!j||!i)return alert("Judul dan isi wajib diisi.");data.berita.unshift({id:Date.now(),judul:j,isi:i,tanggal:new Date().toISOString().slice(0,10),status:bolehTerbit()?"terbit":"menunggu",penulis:sesi.user});simpan(data);$("bJudul").value="";$("bIsi").value="";render()});
+$("aSimpan").addEventListener("click",()=>{const j=$("aJudul").value.trim();if(!j)return alert("Judul agenda wajib diisi.");data.agenda.unshift({id:Date.now(),judul:j,tanggal:$("aTanggal").value,keterangan:$("aKet").value.trim()});simpan(data);$("aJudul").value="";$("aKet").value="";render()});
+$("pSimpan").addEventListener("click",()=>{const j=$("pJudul").value.trim(),i=$("pIsi").value.trim();if(!j||!i)return alert("Judul dan isi wajib diisi.");data.pengumuman.unshift({id:Date.now(),judul:j,isi:i,tanggal:new Date().toISOString().slice(0,10)});simpan(data);$("pJudul").value="";$("pIsi").value="";render()});
+$("sSimpan").addEventListener("click",()=>{data.statistik={penduduk:$("sPenduduk").value,kk:$("sKK").value,luas:$("sLuas").value,dusun:$("sDusun").value};simpan(data);alert("Statistik tersimpan dan tampil di beranda.")});
+function hapus(jenis,id){if(!confirm("Hapus item ini?"))return;data[jenis]=data[jenis].filter(x=>x.id!==id);simpan(data);render()}
+function terbitkan(id){const b=data.berita.find(x=>x.id===id);if(b){b.status="terbit";simpan(data);render()}}
+function render(){
+$("jBerita").textContent=data.berita.filter(b=>b.status==="terbit").length;
+$("jMenunggu").textContent=data.berita.filter(b=>b.status==="menunggu").length;
+$("jAgenda").textContent=data.agenda.length;$("jPengumuman").textContent=data.pengumuman.length;
+$("bList").innerHTML=data.berita.map(b=>'<div class="item"><b>'+esc(b.judul)+'<span class="badge '+(b.status==="terbit"?"ok":"wait")+'">'+(b.status==="terbit"?"Terbit":"Menunggu")+'</span></b><small>'+esc(b.tanggal)+' - oleh '+esc(b.penulis)+'</small><p>'+esc(b.isi)+'</p>'+(b.status==="menunggu"&&bolehTerbit()?'<button class="kecil terbit" onclick="terbitkan('+b.id+')">Terbitkan</button> ':"")+'<button class="kecil hapus" onclick="hapus(\'berita\','+b.id+')">Hapus</button></div>').join("")||'<div class="kartu">Belum ada berita.</div>';
+$("aList").innerHTML=data.agenda.map(a=>'<div class="item"><b>'+esc(a.judul)+'</b><small>'+esc(a.tanggal)+'</small><p>'+esc(a.keterangan)+'</p><button class="kecil hapus" onclick="hapus(\'agenda\','+a.id+')">Hapus</button></div>').join("")||'<div class="kartu">Belum ada agenda.</div>';
+$("pList").innerHTML=data.pengumuman.map(p=>'<div class="item"><b>'+esc(p.judul)+'</b><small>'+esc(p.tanggal)+'</small><p>'+esc(p.isi)+'</p><button class="kecil hapus" onclick="hapus(\'pengumuman\','+p.id+')">Hapus</button></div>').join("")||'<div class="kartu">Belum ada pengumuman.</div>';
+const s=data.statistik||{};$("sPenduduk").value=s.penduduk||"";$("sKK").value=s.kk||"";$("sLuas").value=s.luas||"";$("sDusun").value=s.dusun||"";
+}
 </script>
 </body>
 </html>
