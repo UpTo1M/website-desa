@@ -4,16 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Website Gampong Reukih Dayah</title>
+<meta name="description" content="Website resmi Pemerintah Gampong Reukih Dayah, Kecamatan Indrapuri, Kabupaten Aceh Besar, Aceh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
-<a class="logo" href="#beranda">Gampong Reukih Dayah</a>
+<a class="logo" href="#beranda"><span class="logo-mark">RD</span><span>Gampong Reukih Dayah<small>Mukim Reukih - Indrapuri - Aceh Besar</small></span></a>
 <button id="menuBtn" aria-label="Buka menu">Menu</button>
 <nav id="nav">
 <a href="#beranda">Beranda</a>
 <a href="#profil">Profil</a>
 <a href="#layanan">Layanan</a>
+<a href="#potensi">Potensi</a>
 <a href="#berita">Berita</a>
 <a href="#transparansi">Transparansi</a>
 <a href="#galeri">Galeri</a>
@@ -21,110 +26,126 @@
 </nav>
 </header>
 <section class="hero" id="beranda">
-<div class="hero-inner">
-<p class="badge">Mukim Reukih - Kecamatan Indrapuri - Aceh Besar</p>
-<h1>Selamat Datang di Gampong Reukih Dayah</h1>
-<p>Website resmi Pemerintah Gampong Reukih Dayah, Kecamatan Indrapuri, Kabupaten Aceh Besar, Provinsi Aceh: profil, layanan, berita, potensi, dan transparansi untuk warga.</p>
-<div class="quick">
-<a href="#layanan">Surat Online</a>
-<a href="#berita">Pengumuman</a>
-<a href="#agenda">Agenda</a>
-<a href="#kontak">Pengaduan</a>
+<div class="hero-bg" aria-hidden="true"></div>
+<div class="hero-shade" aria-hidden="true"></div>
+<div class="hero-inner reveal">
+<p class="badge">Mukim Reukih - Kecamatan Indrapuri - Kabupaten Aceh Besar - Aceh</p>
+<h1>Selamat Datang di <em>Gampong Reukih Dayah</em></h1>
+<p class="hero-lead">Website resmi Pemerintah Gampong Reukih Dayah: profil, layanan, berita, potensi, dan transparansi untuk warga, dalam satu pintu digital yang mudah diakses.</p>
+<div class="hero-actions">
+<a class="btn btn-gold" href="#layanan">Layanan Gampong</a>
+<a class="btn btn-ghost" href="#potensi">Jelajahi Potensi</a>
 </div>
+<p class="photo-note">Foto ilustrasi sementara, akan diganti foto asli gampong nanti.</p>
 </div>
+<a class="scroll-hint" href="#layanan" aria-label="Gulir ke layanan">&#8595;</a>
 </section>
-<section class="stats" aria-label="Statistik gampong">
+<div class="quick-wrap">
+<nav class="quick glass" aria-label="Layanan cepat">
+<a href="#layanan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z M14 3v5h5 M10 13h6 M10 17h6"/></svg><span>Surat Online</span></a>
+<a href="#berita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11v3l11 5V5L4 11z M7 14v5a2 2 0 0 0 4 0v-4"/></svg><span>Pengumuman</span></a>
+<a href="#agenda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v15H5z M5 10h14 M9 3v4 M15 3v4"/></svg><span>Agenda</span></a>
+<a href="#kontak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v11H9l-5 4z M8 10h8 M8 13h5"/></svg><span>Pengaduan</span></a>
+</nav>
+</div>
+<section class="stats reveal" aria-label="Statistik gampong">
 <div><b data-count="1053">0</b><span>Penduduk (jiwa)</span><small>Sekitar 1.053 jiwa, estimasi pertengahan 2024 (BPS via Wikipedia), menunggu data resmi gampong</small></div>
 <div><b class="pending">Data menyusul</b><span>Kepala Keluarga</span></div>
 <div><b class="pending">Data menyusul</b><span>Luas Wilayah</span></div>
 <div><b class="pending">Data menyusul</b><span>Dusun</span></div>
 </section>
 <section id="profil" class="sec">
-<h2>Sambutan Keuchik</h2>
-<div class="card sambutan">
-<div class="ava">Keuchik</div>
-<div>
+<div class="sec-head reveal"><p class="eyebrow">Profil Gampong</p><h2>Sambutan Keuchik</h2></div>
+<div class="sambutan">
+<figure class="photo-card reveal"><img src="assets/gotong.jpg" alt="Gotong royong warga gampong (foto ilustrasi sementara)"><figcaption>Gotong royong warga - foto ilustrasi sementara, foto Keuchik menyusul.</figcaption></figure>
+<div class="card reveal">
 <h3>Keuchik Gampong Reukih Dayah</h3>
 <p>Assalamualaikum warahmatullahi wabarakatuh. Selamat datang di website resmi Gampong Reukih Dayah. Semoga media ini memudahkan warga mengakses layanan, informasi pembangunan, dan transparansi pemerintahan gampong bersama Tuha Peut dan seluruh perangkat gampong.</p>
 <p class="note">Nama Keuchik dan visi-misi: Data menyusul.</p>
-</div>
-</div>
-<div class="card profil-data">
-<h3>Profil Singkat</h3>
-<ul>
-<li><b>Nama:</b> Gampong Reukih Dayah</li>
-<li><b>Kecamatan:</b> Indrapuri</li>
-<li><b>Kabupaten:</b> Aceh Besar, Provinsi Aceh</li>
-<li><b>Mukim:</b> Reukih</li>
-<li><b>Kode Kemendagri:</b> 11.06.03.2001</li>
-<li><b>Kode Pos:</b> 23363</li>
+<ul class="profil-data">
+<li><b>Nama</b><span>Gampong Reukih Dayah</span></li>
+<li><b>Kecamatan</b><span>Indrapuri</span></li>
+<li><b>Kabupaten</b><span>Aceh Besar, Provinsi Aceh</span></li>
+<li><b>Mukim</b><span>Reukih</span></li>
+<li><b>Kode Kemendagri</b><span>11.06.03.2001</span></li>
+<li><b>Kode Pos</b><span>23363</span></li>
 </ul>
 </div>
+</div>
 </section>
-<section id="layanan" class="sec">
-<h2>Layanan Gampong</h2>
+<section id="layanan" class="sec alt">
+<div class="sec-head reveal"><p class="eyebrow">Pelayanan Warga</p><h2>Layanan Gampong</h2></div>
 <div class="grid">
-<div class="card"><h3>Surat Online</h3><p>Ajukan surat keterangan dan administrasi kependudukan secara daring.</p></div>
-<div class="card"><h3>Administrasi</h3><p>Layanan pengantar KTP, KK, akta, dan surat-menyurat untuk warga.</p></div>
-<div class="card"><h3>Pengaduan</h3><p>Sampaikan laporan dan aspirasi warga, akan ditindaklanjuti pemerintah gampong.</p></div>
+<div class="card reveal"><h3>Surat Online</h3><p>Ajukan surat keterangan dan administrasi kependudukan secara daring.</p></div>
+<div class="card reveal"><h3>Administrasi</h3><p>Layanan pengantar KTP, KK, akta, dan surat-menyurat untuk warga.</p></div>
+<div class="card reveal"><h3>Pengaduan</h3><p>Sampaikan laporan dan aspirasi warga, akan ditindaklanjuti pemerintah gampong.</p></div>
 </div>
 </section>
 <section id="potensi" class="sec">
-<h2>Potensi Gampong</h2>
-<div class="grid">
-<div class="card"><h3>BPTU-HPT Indrapuri</h3><p>Balai Pembibitan Ternak Unggul dan Hijauan Pakan Ternak (BPTU-HPT) Indrapuri berada di gampong ini, Jl. Banda Aceh-Medan KM 25, sebagai pusat pembibitan sapi Aceh nasional.</p></div>
-<div class="card"><h3>Kawasan Kuta Malaka</h3><p>Gampong Reukih Dayah berbatasan dan terkait dengan kawasan Taman Wisata Alam Kuta Malaka.</p></div>
-<div class="card"><h3>Jalur Strategis</h3><p>Posisi strategis di jalur Banda Aceh-Medan mendukung akses ekonomi dan layanan bagi warga.</p></div>
+<div class="sec-head reveal"><p class="eyebrow">Kekuatan Gampong</p><h2>Potensi Gampong</h2></div>
+<div class="potensi-grid">
+<article class="potensi-card reveal"><img src="assets/sapi.jpg" alt="Sapi Aceh (foto ilustrasi sementara)"><div><h3>BPTU-HPT Indrapuri</h3><p>Balai Pembibitan Ternak Unggul dan Hijauan Pakan Ternak (BPTU-HPT) Indrapuri berada di gampong ini, Jl. Banda Aceh-Medan KM 25, sebagai pusat pembibitan sapi Aceh nasional.</p></div></article>
+<article class="potensi-card reveal"><img src="assets/malaka.jpg" alt="Air terjun kawasan Kuta Malaka (foto ilustrasi sementara)"><div><h3>Kawasan Kuta Malaka</h3><p>Gampong Reukih Dayah berbatasan dan terkait dengan kawasan Taman Wisata Alam Kuta Malaka.</p></div></article>
+<article class="potensi-card reveal"><img src="assets/hero.jpg" alt="Panorama gampong dan jalur Banda Aceh-Medan (foto ilustrasi sementara)"><div><h3>Jalur Strategis</h3><p>Posisi strategis di jalur Banda Aceh-Medan mendukung akses ekonomi dan layanan bagi warga.</p></div></article>
 </div>
-<p class="note">Sumber: fakta publik terverifikasi. Estimasi penduduk pertengahan 2024 sekitar 1.053 jiwa (data BPS via Wikipedia), menunggu data resmi gampong.</p>
+<p class="note reveal">Sumber: fakta publik terverifikasi. Foto ilustrasi sementara, akan diganti foto asli gampong nanti.</p>
 </section>
-<section id="berita" class="sec">
-<h2>Berita Terbaru</h2>
+<section id="berita" class="sec alt">
+<div class="sec-head reveal"><p class="eyebrow">Kabar Terbaru</p><h2>Berita Terbaru</h2></div>
 <div class="grid">
-<article class="card"><div class="thumb">Berita</div><small>Data menyusul</small><h3>Berita Gampong</h3><p>Berita dan pengumuman resmi gampong akan ditampilkan di sini. Data menyusul.</p></article>
-<article class="card"><div class="thumb">Kegiatan</div><small>Data menyusul</small><h3>Kegiatan Warga</h3><p>Dokumentasi kegiatan warga dan pembangunan gampong. Data menyusul.</p></article>
-<article class="card"><div class="thumb">Layanan</div><small>Data menyusul</small><h3>Info Layanan</h3><p>Informasi jadwal dan layanan terbaru untuk warga. Data menyusul.</p></article>
+<article class="news-card reveal"><img src="assets/gotong.jpg" alt="Kegiatan warga (foto ilustrasi sementara)"><div><small>Data menyusul</small><h3>Berita Gampong</h3><p>Berita dan pengumuman resmi gampong akan ditampilkan di sini. Data menyusul.</p></div></article>
+<article class="news-card reveal"><img src="assets/sapi.jpg" alt="Peternakan sapi Aceh (foto ilustrasi sementara)"><div><small>Data menyusul</small><h3>Kegiatan Warga</h3><p>Dokumentasi kegiatan warga dan pembangunan gampong. Data menyusul.</p></div></article>
+<article class="news-card reveal"><img src="assets/malaka.jpg" alt="Kawasan Kuta Malaka (foto ilustrasi sementara)"><div><small>Data menyusul</small><h3>Info Layanan</h3><p>Informasi jadwal dan layanan terbaru untuk warga. Data menyusul.</p></div></article>
 </div>
 </section>
 <section id="agenda" class="sec">
-<h2>Agenda Gampong</h2>
-<ul class="agenda">
-<li><b>Data menyusul</b> Agenda musyawarah dan kegiatan gampong akan diumumkan di sini.</li>
-<li><b>Data menyusul</b> Jadwal kegiatan Tuha Peut dan perangkat gampong menyusul.</li>
-</ul>
+<div class="sec-head reveal"><p class="eyebrow">Jadwal Kegiatan</p><h2>Agenda Gampong</h2></div>
+<ol class="timeline reveal">
+<li><span class="dot"></span><div><b>Data menyusul</b><p>Agenda musyawarah dan kegiatan gampong akan diumumkan di sini.</p></div></li>
+<li><span class="dot"></span><div><b>Data menyusul</b><p>Jadwal kegiatan Tuha Peut dan perangkat gampong menyusul.</p></div></li>
+<li><span class="dot"></span><div><b>Data menyusul</b><p>Kegiatan gotong royong dan pelayanan keliling menyusul.</p></div></li>
+</ol>
 </section>
-<section id="transparansi" class="sec">
-<h2>Transparansi APBGampong</h2>
-<div class="card">
+<section id="transparansi" class="sec alt">
+<div class="sec-head reveal"><p class="eyebrow">Keterbukaan Anggaran</p><h2>Transparansi APBGampong</h2></div>
+<div class="card reveal">
 <p>Ringkasan transparansi anggaran gampong akan ditampilkan di sini setelah data resmi tersedia.</p>
-<div class="bar"><span>Pembangunan</span><i style="width:0%"></i><b>Data menyusul</b></div>
-<div class="bar"><span>Pemberdayaan</span><i style="width:0%"></i><b>Data menyusul</b></div>
-<div class="bar"><span>Pemerintahan</span><i style="width:0%"></i><b>Data menyusul</b></div>
-<div class="bar"><span>Darurat dan Lainnya</span><i style="width:0%"></i><b>Data menyusul</b></div>
+<div class="bar"><span>Pembangunan</span><div class="track"><i data-width="0"></i></div><b>Data menyusul</b></div>
+<div class="bar"><span>Pemberdayaan</span><div class="track"><i data-width="0"></i></div><b>Data menyusul</b></div>
+<div class="bar"><span>Pemerintahan</span><div class="track"><i data-width="0"></i></div><b>Data menyusul</b></div>
+<div class="bar"><span>Darurat dan Lainnya</span><div class="track"><i data-width="0"></i></div><b>Data menyusul</b></div>
 <p class="note">Dokumen APBGampong lengkap tersedia di kantor gampong. Data menyusul.</p>
 </div>
 </section>
 <section id="galeri" class="sec">
-<h2>Galeri Gampong</h2>
+<div class="sec-head reveal"><p class="eyebrow">Dokumentasi</p><h2>Galeri Gampong</h2></div>
 <div class="gal">
-<div>Foto Gampong<span>Data menyusul</span></div>
-<div>BPTU-HPT Indrapuri<span>Data menyusul</span></div>
-<div>Kawasan Kuta Malaka<span>Data menyusul</span></div>
-<div>Kegiatan Warga<span>Data menyusul</span></div>
+<figure class="reveal"><img src="assets/hero.jpg" alt="Panorama gampong (foto ilustrasi sementara)"><figcaption>Panorama Gampong<span>Foto ilustrasi sementara</span></figcaption></figure>
+<figure class="reveal"><img src="assets/sapi.jpg" alt="Sapi Aceh di BPTU-HPT Indrapuri (foto ilustrasi sementara)"><figcaption>BPTU-HPT Indrapuri<span>Foto ilustrasi sementara</span></figcaption></figure>
+<figure class="reveal"><img src="assets/malaka.jpg" alt="Air terjun Kuta Malaka (foto ilustrasi sementara)"><figcaption>Kawasan Kuta Malaka<span>Foto ilustrasi sementara</span></figcaption></figure>
+<figure class="reveal"><img src="assets/gotong.jpg" alt="Gotong royong warga (foto ilustrasi sementara)"><figcaption>Gotong Royong Warga<span>Foto ilustrasi sementara</span></figcaption></figure>
 </div>
 </section>
-<section id="kontak" class="sec">
-<h2>Kontak dan Jam Layanan</h2>
-<div class="grid">
-<div class="card"><h3>Alamat</h3><p>Kantor Gampong Reukih Dayah, Mukim Reukih, Kecamatan Indrapuri, Kabupaten Aceh Besar, Provinsi Aceh 23363.</p></div>
-<div class="card"><h3>Kontak</h3><p>Telepon dan email resmi: Data menyusul.</p></div>
-<div class="card"><h3>Jam Layanan</h3><p>Senin-Jumat<br>08.00-15.00 WIB</p></div>
+<section id="kontak" class="sec alt">
+<div class="sec-head reveal"><p class="eyebrow">Hubungi Kami</p><h2>Kontak dan Jam Layanan</h2></div>
+<div class="kontak-grid">
+<div class="grid kontak-cards">
+<div class="card reveal"><h3>Alamat</h3><p>Kantor Gampong Reukih Dayah, Mukim Reukih, Kecamatan Indrapuri, Kabupaten Aceh Besar, Provinsi Aceh 23363.</p></div>
+<div class="card reveal"><h3>Kontak</h3><p>Telepon dan email resmi: Data menyusul.</p></div>
+<div class="card reveal"><h3>Jam Layanan</h3><p>Senin-Jumat<br>08.00-15.00 WIB</p></div>
+</div>
+<div class="map reveal"><iframe title="Peta Indrapuri, Aceh Besar" src="https://www.google.com/maps?q=Indrapuri,+Aceh+Besar,+Aceh&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
 </div>
 </section>
 <footer>
-<p>&copy; <span id="year"></span> Pemerintah Gampong Reukih Dayah, Kecamatan Indrapuri, Kabupaten Aceh Besar, Aceh. Kode Kemendagri 11.06.03.2001.</p>
-<a href="admin.html">Masuk Admin</a>
+<div class="footer-grid">
+<div><h3>Gampong Reukih Dayah</h3><p>Website resmi Pemerintah Gampong Reukih Dayah, Mukim Reukih, Kecamatan Indrapuri, Kabupaten Aceh Besar, Provinsi Aceh.</p></div>
+<div><h4>Tautan</h4><a href="#profil">Profil</a><a href="#layanan">Layanan</a><a href="#berita">Berita</a><a href="#transparansi">Transparansi</a></div>
+<div><h4>Informasi</h4><p>Kode Kemendagri: 11.06.03.2001<br>Kode Pos: 23363<br>Jam Layanan: Senin-Jumat, 08.00-15.00 WIB</p></div>
+</div>
+<div class="footer-bottom"><p>&copy; <span id="year"></span> Pemerintah Gampong Reukih Dayah. Seluruh hak cipta dilindungi.</p><a href="admin.html">Masuk Admin</a></div>
 </footer>
+<button id="toTop" aria-label="Kembali ke atas">&#8593;</button>
 <script src="script.js"></script>
 </body>
 </html>
