@@ -216,9 +216,9 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--emas);border-col
 <script>
 const SUPABASE_URL = 'https://bmvqtxgozxfbjffjrnzj.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_9n9V2tPHEesmcbNKNgadeA_10xWH4rp';
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit' } });
 let currentUser = null;
-let currentRole = '';
+let currentRole = ''; let recoveryPending = /type=recovery/.test(location.hash) || /type=recovery/.test(location.search); function showRecovery() { $('app').classList.remove('open'); $('loginWrap').style.display = 'flex'; $('loginForm').hidden = true; $('recoveryForm').hidden = false; }
 const $ = (id) => document.getElementById(id);
 function el(tag, className, text) { const n = document.createElement(tag); if (className) n.className = className; if (text != null) n.textContent = text; return n; }
 function setMsg(id, text, ok) { const m = $(id); if (!m) return; m.textContent = text || ''; m.className = 'msg ' + (ok ? 'ok' : 'err'); }
@@ -237,13 +237,13 @@ async function fetchRole() {
 }
 function showApp() { $('loginWrap').style.display = 'none'; $('app').classList.add('open'); }
 function showLogin() { $('app').classList.remove('open'); $('loginWrap').style.display = 'flex'; $('loginForm').hidden = false; $('recoveryForm').hidden = true; }
-async function enterDashboard() { await fetchRole(); showApp(); await refreshAll(); }
+async function enterDashboard() { if (recoveryPending) { showRecovery(); return; } await fetchRole(); showApp(); await refreshAll(); }
 sb.auth.onAuthStateChange(async (event, session) => {
-  if (event === 'PASSWORD_RECOVERY') { $('loginWrap').style.display = 'flex'; $('app').classList.remove('open'); $('loginForm').hidden = true; $('recoveryForm').hidden = false; return; }
-  if (session && session.user) { currentUser = session.user; if (!$('app').classList.contains('open')) await enterDashboard(); }
-  else if (event === 'SIGNED_OUT') { currentUser = null; showLogin(); }
+  if (event === 'PASSWORD_RECOVERY') { recoveryPending = true; if (session && session.user) currentUser = session.user; showRecovery(); return; }
+  if (session && session.user) { currentUser = session.user; if (recoveryPending) { showRecovery(); return; } if (!$('app').classList.contains('open')) await enterDashboard(); }
+  else if (event === 'SIGNED_OUT') { currentUser = null; recoveryPending = false; showLogin(); }
 });
-(async () => { const { data } = await sb.auth.getSession(); if (data.session && data.session.user) { currentUser = data.session.user; await enterDashboard(); } })();
+(async () => { if (recoveryPending) showRecovery(); const { data } = await sb.auth.getSession(); if (data.session && data.session.user) { currentUser = data.session.user; if (recoveryPending) { showRecovery(); return; } await enterDashboard(); } })();
 $('loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   setMsg('loginMsg', 'Memproses...', true);
