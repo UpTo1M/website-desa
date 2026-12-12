@@ -264,7 +264,7 @@ $('recoveryForm').addEventListener('submit', async (e) => {
   if ($('newPassword').value !== $('newPassword2').value) { setMsg('recoveryMsg', 'Kata sandi baru tidak sama.', false); return; }
   const { error } = await sb.auth.updateUser({ password: $('newPassword').value });
   if (error) { setMsg('recoveryMsg', 'Gagal menyimpan kata sandi baru.', false); return; }
-  setMsg('recoveryMsg', 'Kata sandi berhasil diganti. Mengalihkan ke dasbor...', true);
+  recoveryPending = false; history.replaceState(null, '', location.pathname); setMsg('recoveryMsg', 'Kata sandi berhasil diganti. Mengalihkan ke dasbor...', true);
   const { data } = await sb.auth.getSession();
   if (data.session) { currentUser = data.session.user; await enterDashboard(); }
 });
