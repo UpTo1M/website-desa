@@ -4,138 +4,407 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin - Gampong Reukih Dayah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--hijau:#0d5c3f;--hijau2:#0a4630;--emas:#d4a017;--bg:#f4f6f4;--kartu:#fff;--teks:#1c2b22;--muted:#5b6b60;--garis:#dde5dd}
+:root{--hijau:#0c3b24;--hijau2:#14532d;--hijau3:#1d7a44;--emas:#d4af37;--emas2:#f0d27a;--bg:#f4f7f0;--kartu:#fff;--teks:#1c2a20;--muted:#5f6f63;--garis:#dfe8dc;--radius:20px;--shadow:0 20px 50px rgba(12,59,36,.14)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--teks)}
-.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.login{background:var(--kartu);border:1px solid var(--garis);border-radius:16px;padding:28px;max-width:400px;width:100%;box-shadow:0 10px 30px rgba(13,92,63,.08)}
-.login h1{font-size:20px;color:var(--hijau);margin-bottom:4px}
-.login p{color:var(--muted);font-size:14px;margin-bottom:18px}
-label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
-input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--garis);border-radius:10px;font:inherit;background:#fff}
-button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:600}
-.btn{background:var(--hijau);color:#fff;width:100%;margin-top:18px}
-.btn:hover{background:var(--hijau2)}
-.err{color:#b3261e;font-size:13px;margin-top:10px;min-height:16px}
-.demo{margin-top:16px;background:#fbf7e8;border:1px solid #eadf9f;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#6b5a12}
+body{font-family:'Plus Jakarta Sans',Arial,sans-serif;background:var(--bg);color:var(--teks);line-height:1.6}
+h1,h2{font-family:'Playfair Display',Georgia,serif;color:var(--hijau)}
+button{cursor:pointer;border:0;border-radius:999px;padding:11px 18px;font:inherit;font-weight:700;transition:.25s}
+.btn{background:linear-gradient(135deg,var(--hijau3),var(--hijau2));color:#fff}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(12,59,36,.25)}
+.btn-gold{background:linear-gradient(135deg,var(--emas2),var(--emas));color:#241a00}
+.btn-soft{background:#eef4ea;color:var(--hijau2)}
+.btn-danger{background:#fdecea;color:#b3261e}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+label{display:block;font-weight:700;font-size:.88rem;margin:14px 0 6px}
+input,textarea,select{width:100%;padding:12px 14px;border:1px solid var(--garis);border-radius:12px;font:inherit;background:#fff}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--emas);border-color:transparent}
+.msg{min-height:22px;margin-top:12px;font-size:.92rem;font-weight:600}
+.msg.ok{color:var(--hijau3)}.msg.err{color:#b3261e}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(140deg,rgba(6,32,19,.88),rgba(12,59,36,.65)),url('assets/hero.jpg') center/cover}
+.login-card{width:min(440px,100%);background:rgba(255,255,255,.96);border-radius:26px;padding:34px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.login-card h1{font-size:1.9rem;margin-bottom:6px}
+.login-card p{color:var(--muted)}
+.login-card .btn{width:100%;margin-top:20px}
+.link-btn{background:none;color:var(--hijau3);padding:6px 0;font-weight:700}
 .app{display:none;min-height:100vh}
-.side{background:var(--hijau2);color:#fff;width:230px;padding:20px 14px;flex-shrink:0}
-.side h2{font-size:15px;margin-bottom:2px}
-.side .peran{font-size:12px;color:#cfe6d8;margin-bottom:18px}
-.side button{display:block;width:100%;text-align:left;background:transparent;color:#e7f3ec;padding:10px 12px;margin-bottom:4px}
-.side button.aktif,.side button:hover{background:rgba(255,255,255,.12)}
-.main{flex:1;padding:22px;max-width:980px}
+.app.open{display:flex}
+.side{width:260px;flex-shrink:0;background:linear-gradient(180deg,var(--hijau),#062015);color:#eaf4ea;padding:24px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+.side h2{color:#fff;font-size:1.25rem;line-height:1.25}
+.side .peran{color:var(--emas2);font-size:.85rem;font-weight:700;margin:6px 0 20px;text-transform:uppercase;letter-spacing:.06em}
+.side nav{display:grid;gap:6px}
+.side nav button{text-align:left;background:transparent;color:#e7f3ec;border-radius:12px;padding:11px 14px}
+.side nav button.aktif,.side nav button:hover{background:rgba(255,255,255,.14)}
+.main{flex:1;padding:26px;max-width:1060px;margin:auto;width:100%}
+.topbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
 .panel{display:none}.panel.aktif{display:block}
-.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:14px;padding:18px;margin-bottom:16px}
-.kartu h3{margin-bottom:10px;color:var(--hijau)}
-.baris{display:flex;gap:10px;flex-wrap:wrap}.baris>*{flex:1;min-width:160px}
-.kecil{width:auto;padding:8px 12px;font-size:13px}
-.hapus{background:#fdecea;color:#b3261e}.terbit{background:#e6f4ea;color:#0d5c3f}
-.item{border:1px solid var(--garis);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
-.item b{display:block}.item small{color:var(--muted)}
-.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:#eee;margin-left:6px}
-.badge.ok{background:#e6f4ea;color:#0d5c3f}.badge.wait{background:#fff4d6;color:#8a6d00}
-.angka{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.angka .kartu{text-align:center}.angka b{font-size:26px;color:var(--hijau);display:block}
-@media(max-width:760px){.app{flex-direction:column}.side{width:100%}}
+.kartu{background:var(--kartu);border-radius:var(--radius);padding:24px;box-shadow:0 14px 36px rgba(12,59,36,.09);margin-bottom:18px}
+.kartu h3{color:var(--hijau2);margin-bottom:8px}
+.baris{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.aksi{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.item{border:1px solid var(--garis);border-radius:16px;padding:16px;margin-bottom:12px;background:#fff}
+.item b{display:block;color:var(--hijau2)}
+.item small{color:var(--muted)}
+.item .aksi{margin-top:10px}
+.item .aksi button{padding:8px 14px;font-size:.85rem}
+.badge{display:inline-block;font-size:.72rem;font-weight:800;padding:3px 10px;border-radius:999px;background:#eef4ea;color:var(--hijau2);margin-left:8px;text-transform:uppercase}
+.badge.gold{background:#fdf3d0;color:#8a6d00}.badge.red{background:#fdecea;color:#b3261e}
+.angka{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.angka .kartu{text-align:center;margin:0}
+.angka b{display:block;font-size:2.2rem;color:var(--hijau2)}
+.thumb{width:100%;height:150px;object-fit:cover;border-radius:14px;margin-bottom:10px}
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+@media(max-width:820px){.app.open{flex-direction:column}.side{width:100%;height:auto;position:static}.side nav{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.main{padding:18px}}
 </style>
 </head>
 <body>
 <div class="login-wrap" id="loginWrap">
-<form class="login" id="loginForm">
-<h1>Admin Gampong Reukih Dayah</h1>
-<p>Masuk untuk mengelola berita, agenda, pengumuman, dan data gampong.</p>
-<label for="user">Nama Pengguna</label>
-<input id="user" autocomplete="username" required>
-<label for="pass">Kata Sandi</label>
-<input id="pass" type="password" autocomplete="current-password" required>
+<form class="login-card" id="loginForm">
+<h1>Admin Gampong</h1>
+<p>Masuk untuk mengelola Website Gampong Reukih Dayah, Kecamatan Indrapuri, Aceh Besar.</p>
+<label for="loginEmail">Email</label>
+<input id="loginEmail" type="email" autocomplete="username" required>
+<label for="loginPassword">Kata Sandi</label>
+<input id="loginPassword" type="password" autocomplete="current-password" required>
 <button class="btn" type="submit">Masuk</button>
-<p class="err" id="err"></p>
-<div class="demo">Akun contoh (ganti kata sandinya sebelum dipakai resmi):<br>superadmin / superadmin123<br>admin / admin123<br>editor / editor123</div>
+<button class="link-btn" type="button" id="forgotBtn">Lupa kata sandi? Kirim email reset</button>
+<p class="msg" id="loginMsg" role="status"></p>
+<p><a href="index.html">Kembali ke Beranda</a></p>
+</form>
+<form class="login-card" id="recoveryForm" hidden>
+<h1>Atur Kata Sandi Baru</h1>
+<p>Anda membuka tautan reset kata sandi. Buat kata sandi baru untuk akun admin Anda.</p>
+<label for="newPassword">Kata Sandi Baru</label>
+<input id="newPassword" type="password" autocomplete="new-password" required minlength="8">
+<label for="newPassword2">Ulangi Kata Sandi Baru</label>
+<input id="newPassword2" type="password" autocomplete="new-password" required minlength="8">
+<button class="btn" type="submit">Simpan Kata Sandi Baru</button>
+<p class="msg" id="recoveryMsg" role="status"></p>
 </form>
 </div>
 <div class="app" id="app">
 <aside class="side">
 <h2>Gampong Reukih Dayah</h2>
-<p class="peran" id="peranInfo"></p>
-<button data-panel="dash" class="aktif">Dasbor</button>
-<button data-panel="berita">Berita</button>
-<button data-panel="agenda">Agenda</button>
-<button data-panel="pengumuman">Pengumuman</button>
-<button data-panel="statistik">Statistik</button>
-<button id="keluar">Keluar</button>
+<p class="peran" id="peranInfo">Admin</p>
+<nav id="menu">
+<button type="button" data-panel="dash" class="aktif">Dasbor</button>
+<button type="button" data-panel="profil">Profil Gampong</button>
+<button type="button" data-panel="berita">Berita</button>
+<button type="button" data-panel="agenda">Agenda</button>
+<button type="button" data-panel="pengumuman">Pengumuman</button>
+<button type="button" data-panel="apbdes">APBGampong</button>
+<button type="button" data-panel="galeri">Galeri</button>
+<button type="button" data-panel="surat">Surat Online</button>
+<button type="button" data-panel="pengaduan">Pengaduan</button>
+<button type="button" data-panel="akun">Akun</button>
+</nav>
 </aside>
 <main class="main">
+<div class="topbar"><h1 id="panelTitle">Dasbor</h1><div><span id="userInfo"></span> <button class="btn-soft" type="button" id="logoutBtn">Keluar</button></div></div>
+<p class="msg" id="globalMsg" role="status"></p>
 <section class="panel aktif" id="panel-dash">
 <div class="angka">
-<div class="kartu"><b id="jBerita">0</b>Berita terbit</div>
-<div class="kartu"><b id="jMenunggu">0</b>Menunggu persetujuan</div>
-<div class="kartu"><b id="jAgenda">0</b>Agenda</div>
-<div class="kartu"><b id="jPengumuman">0</b>Pengumuman</div>
+<div class="kartu"><b id="countBerita">0</b><span>Berita</span></div>
+<div class="kartu"><b id="countSurat">0</b><span>Surat Baru</span></div>
+<div class="kartu"><b id="countPengaduan">0</b><span>Pengaduan Baru</span></div>
+<div class="kartu"><b id="countGaleri">0</b><span>Foto Galeri</span></div>
 </div>
-<div class="kartu"><h3>Selamat datang</h3><p>Konten yang disimpan di sini langsung tampil di halaman utama website gampong. Editor menulis berita, Admin dan Super Admin menerbitkannya.</p></div>
+<div class="kartu"><h3>Selamat datang</h3><p>Gunakan menu di samping untuk mengelola profil gampong, berita, agenda, pengumuman, APBGampong, galeri, surat online, dan pengaduan. Perubahan langsung tampil di website setelah disimpan.</p></div>
+</section>
+<section class="panel" id="panel-profil">
+<form class="kartu" id="profilForm">
+<h3>Biodata Gampong</h3>
+<div class="baris">
+<div><label for="pf_nama_gampong">Nama Gampong</label><input id="pf_nama_gampong"></div>
+<div><label for="pf_kecamatan">Kecamatan</label><input id="pf_kecamatan"></div>
+<div><label for="pf_kabupaten">Kabupaten</label><input id="pf_kabupaten"></div>
+<div><label for="pf_provinsi">Provinsi</label><input id="pf_provinsi"></div>
+<div><label for="pf_mukim">Mukim</label><input id="pf_mukim"></div>
+<div><label for="pf_kode_kemendagri">Kode Kemendagri</label><input id="pf_kode_kemendagri"></div>
+<div><label for="pf_kode_pos">Kode Pos</label><input id="pf_kode_pos"></div>
+<div><label for="pf_penduduk">Penduduk (jiwa)</label><input id="pf_penduduk" inputmode="numeric"></div>
+<div><label for="pf_kepala_keluarga">Kepala Keluarga</label><input id="pf_kepala_keluarga"></div>
+<div><label for="pf_luas_wilayah">Luas Wilayah</label><input id="pf_luas_wilayah"></div>
+<div><label for="pf_dusun">Jumlah Dusun</label><input id="pf_dusun"></div>
+<div><label for="pf_nama_keuchik">Nama Keuchik</label><input id="pf_nama_keuchik"></div>
+<div><label for="pf_telepon">Telepon</label><input id="pf_telepon"></div>
+<div><label for="pf_email">Email</label><input id="pf_email" type="email"></div>
+<div><label for="pf_jam_layanan">Jam Layanan</label><input id="pf_jam_layanan"></div>
+</div>
+<label for="pf_penduduk_catatan">Catatan Penduduk</label><input id="pf_penduduk_catatan">
+<label for="pf_alamat">Alamat Kantor</label><textarea id="pf_alamat" rows="2"></textarea>
+<label for="pf_sambutan_keuchik">Sambutan Keuchik</label><textarea id="pf_sambutan_keuchik" rows="4"></textarea>
+<label for="pf_visi">Visi</label><textarea id="pf_visi" rows="2"></textarea>
+<label for="pf_misi">Misi</label><textarea id="pf_misi" rows="3"></textarea>
+<label for="pf_sejarah">Sejarah Gampong</label><textarea id="pf_sejarah" rows="4"></textarea>
+<div class="aksi"><button class="btn" type="submit">Simpan Profil</button></div>
+</form>
 </section>
 <section class="panel" id="panel-berita">
-<div class="kartu"><h3>Tulis Berita</h3>
-<label>Judul</label><input id="bJudul">
-<label>Isi</label><textarea id="bIsi" rows="4"></textarea>
-<button class="btn kecil" id="bSimpan" style="width:auto">Simpan Berita</button></div>
-<div id="bList"></div>
+<form class="kartu" id="beritaForm">
+<h3>Tulis Berita</h3>
+<input type="hidden" id="beritaId">
+<label for="beritaJudul">Judul</label><input id="beritaJudul" required maxlength="200">
+<label for="beritaFoto">URL Foto (opsional)</label><input id="beritaFoto" type="url" placeholder="https://...">
+<label for="beritaIsi">Isi Berita</label><textarea id="beritaIsi" rows="6"></textarea>
+<div class="aksi"><button class="btn-soft" type="button" id="beritaDraft">Simpan Draft</button><button class="btn btn-gold" type="button" id="beritaTerbit">Terbitkan</button><button class="btn-soft" type="button" id="beritaBatal">Batal</button></div>
+<p class="msg" id="beritaMsg"></p>
+</form>
+<div class="kartu"><h3>Daftar Berita</h3><div id="beritaList"></div></div>
 </section>
 <section class="panel" id="panel-agenda">
-<div class="kartu"><h3>Tambah Agenda</h3>
-<div class="baris"><div><label>Judul Agenda</label><input id="aJudul"></div>
-<div><label>Tanggal</label><input id="aTanggal" type="date"></div></div>
-<label>Keterangan</label><textarea id="aKet" rows="2"></textarea>
-<button class="btn kecil" id="aSimpan" style="width:auto">Simpan Agenda</button></div>
-<div id="aList"></div>
+<form class="kartu" id="agendaForm">
+<h3>Agenda</h3>
+<input type="hidden" id="agendaId">
+<div class="baris"><div><label for="agendaJudul">Judul</label><input id="agendaJudul" required></div><div><label for="agendaTanggal">Tanggal</label><input id="agendaTanggal" type="date"></div></div>
+<label for="agendaKeterangan">Keterangan</label><textarea id="agendaKeterangan" rows="3"></textarea>
+<div class="aksi"><button class="btn" type="submit">Simpan Agenda</button><button class="btn-soft" type="button" id="agendaBatal">Batal</button></div>
+</form>
+<div class="kartu"><h3>Daftar Agenda</h3><div id="agendaList"></div></div>
 </section>
 <section class="panel" id="panel-pengumuman">
-<div class="kartu"><h3>Buat Pengumuman</h3>
-<label>Judul</label><input id="pJudul">
-<label>Isi</label><textarea id="pIsi" rows="3"></textarea>
-<button class="btn kecil" id="pSimpan" style="width:auto">Simpan Pengumuman</button></div>
-<div id="pList"></div>
+<form class="kartu" id="pengumumanForm">
+<h3>Pengumuman</h3>
+<input type="hidden" id="pengumumanId">
+<label for="pengumumanJudul">Judul</label><input id="pengumumanJudul" required>
+<label for="pengumumanIsi">Isi</label><textarea id="pengumumanIsi" rows="4"></textarea>
+<div class="aksi"><button class="btn" type="submit">Simpan Pengumuman</button><button class="btn-soft" type="button" id="pengumumanBatal">Batal</button></div>
+</form>
+<div class="kartu"><h3>Daftar Pengumuman</h3><div id="pengumumanList"></div></div>
 </section>
-<section class="panel" id="panel-statistik">
-<div class="kartu"><h3>Statistik Gampong</h3>
-<div class="baris"><div><label>Penduduk (jiwa)</label><input id="sPenduduk" type="number"></div>
-<div><label>Kepala Keluarga</label><input id="sKK" type="number"></div></div>
-<div class="baris"><div><label>Luas Wilayah (km2)</label><input id="sLuas"></div>
-<div><label>Jumlah Dusun</label><input id="sDusun" type="number"></div></div>
-<button class="btn kecil" id="sSimpan" style="width:auto">Simpan Statistik</button>
-<p style="margin-top:10px;color:var(--muted);font-size:13px">Angka resmi dari gampong. Kosongkan bila belum ada datanya.</p></div>
+<section class="panel" id="panel-apbdes">
+<form class="kartu" id="apbdesForm">
+<h3>APBGampong</h3>
+<input type="hidden" id="apbdesId">
+<div class="baris"><div><label for="apbdesBidang">Bidang</label><input id="apbdesBidang" required></div><div><label for="apbdesTahun">Tahun</label><input id="apbdesTahun" type="number"></div><div><label for="apbdesPendapatan">Pendapatan (Rp)</label><input id="apbdesPendapatan" type="number" min="0"></div><div><label for="apbdesBelanja">Belanja (Rp)</label><input id="apbdesBelanja" type="number" min="0"></div></div>
+<div class="aksi"><button class="btn" type="submit">Simpan APBGampong</button><button class="btn-soft" type="button" id="apbdesBatal">Batal</button></div>
+</form>
+<div class="kartu"><h3>Data APBGampong</h3><p id="apbdesTotal"></p><div id="apbdesList"></div></div>
+</section>
+<section class="panel" id="panel-galeri">
+<form class="kartu" id="galeriForm">
+<h3>Upload Foto Galeri</h3>
+<label for="galeriJudul">Judul Foto</label><input id="galeriJudul" required>
+<label for="galeriFile">File Foto</label><input id="galeriFile" type="file" accept="image/*" required>
+<div class="aksi"><button class="btn" type="submit">Upload ke Galeri</button></div>
+<p class="msg" id="galeriMsg"></p>
+</form>
+<div class="kartu"><h3>Galeri</h3><div class="gal-grid" id="galeriList"></div></div>
+</section>
+<section class="panel" id="panel-surat">
+<div class="kartu"><h3>Surat Online Masuk</h3><div id="suratList"></div></div>
+</section>
+<section class="panel" id="panel-pengaduan">
+<div class="kartu"><h3>Pengaduan Masuk</h3><div id="pengaduanList"></div></div>
+</section>
+<section class="panel" id="panel-akun">
+<div class="kartu"><h3>Akun Saya</h3><p id="akunInfo"></p></div>
+<form class="kartu" id="passwordForm">
+<h3>Ganti Kata Sandi</h3>
+<label for="akunPassword">Kata Sandi Baru</label><input id="akunPassword" type="password" autocomplete="new-password" required minlength="8">
+<label for="akunPassword2">Ulangi Kata Sandi Baru</label><input id="akunPassword2" type="password" autocomplete="new-password" required minlength="8">
+<div class="aksi"><button class="btn" type="submit">Simpan Kata Sandi Baru</button><button class="btn-soft" type="button" id="resetEmailBtn">Kirim Email Reset Kata Sandi</button></div>
+<p class="msg" id="akunMsg"></p>
+</form>
 </section>
 </main>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const AKUN={superadmin:{sandi:"superadmin123",peran:"Super Admin"},admin:{sandi:"admin123",peran:"Admin"},editor:{sandi:"editor123",peran:"Editor"}};
-const KUNCI="rd_site";
-function muat(){try{return JSON.parse(localStorage.getItem(KUNCI))||{berita:[],agenda:[],pengumuman:[],statistik:{}}}catch(e){return{berita:[],agenda:[],pengumuman:[],statistik:{}}}}
-function simpan(d){localStorage.setItem(KUNCI,JSON.stringify(d))}
-let sesi=null,data=muat();
-const $=id=>document.getElementById(id);
-function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-$("loginForm").addEventListener("submit",e=>{e.preventDefault();const u=$("user").value.trim().toLowerCase(),p=$("pass").value;const a=AKUN[u];if(!a||a.sandi!==p){$("err").textContent="Nama pengguna atau kata sandi salah.";return}sesi={user:u,peran:a.peran};$("loginWrap").style.display="none";$("app").style.display="flex";$("peranInfo").textContent=u+" - "+a.peran;render()});
-$("keluar").addEventListener("click",()=>{sesi=null;$("app").style.display="none";$("loginWrap").style.display="flex"});
-document.querySelectorAll(".side button[data-panel]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".side button").forEach(x=>x.classList.remove("aktif"));b.classList.add("aktif");document.querySelectorAll(".panel").forEach(x=>x.classList.remove("aktif"));$("panel-"+b.dataset.panel).classList.add("aktif")}));
-function bolehTerbit(){return sesi&&(sesi.peran==="Admin"||sesi.peran==="Super Admin")}
-$("bSimpan").addEventListener("click",()=>{const j=$("bJudul").value.trim(),i=$("bIsi").value.trim();if(!j||!i)return alert("Judul dan isi wajib diisi.");data.berita.unshift({id:Date.now(),judul:j,isi:i,tanggal:new Date().toISOString().slice(0,10),status:bolehTerbit()?"terbit":"menunggu",penulis:sesi.user});simpan(data);$("bJudul").value="";$("bIsi").value="";render()});
-$("aSimpan").addEventListener("click",()=>{const j=$("aJudul").value.trim();if(!j)return alert("Judul agenda wajib diisi.");data.agenda.unshift({id:Date.now(),judul:j,tanggal:$("aTanggal").value,keterangan:$("aKet").value.trim()});simpan(data);$("aJudul").value="";$("aKet").value="";render()});
-$("pSimpan").addEventListener("click",()=>{const j=$("pJudul").value.trim(),i=$("pIsi").value.trim();if(!j||!i)return alert("Judul dan isi wajib diisi.");data.pengumuman.unshift({id:Date.now(),judul:j,isi:i,tanggal:new Date().toISOString().slice(0,10)});simpan(data);$("pJudul").value="";$("pIsi").value="";render()});
-$("sSimpan").addEventListener("click",()=>{data.statistik={penduduk:$("sPenduduk").value,kk:$("sKK").value,luas:$("sLuas").value,dusun:$("sDusun").value};simpan(data);alert("Statistik tersimpan dan tampil di beranda.")});
-function hapus(jenis,id){if(!confirm("Hapus item ini?"))return;data[jenis]=data[jenis].filter(x=>x.id!==id);simpan(data);render()}
-function terbitkan(id){const b=data.berita.find(x=>x.id===id);if(b){b.status="terbit";simpan(data);render()}}
-function render(){
-$("jBerita").textContent=data.berita.filter(b=>b.status==="terbit").length;
-$("jMenunggu").textContent=data.berita.filter(b=>b.status==="menunggu").length;
-$("jAgenda").textContent=data.agenda.length;$("jPengumuman").textContent=data.pengumuman.length;
-$("bList").innerHTML=data.berita.map(b=>'<div class="item"><b>'+esc(b.judul)+'<span class="badge '+(b.status==="terbit"?"ok":"wait")+'">'+(b.status==="terbit"?"Terbit":"Menunggu")+'</span></b><small>'+esc(b.tanggal)+' - oleh '+esc(b.penulis)+'</small><p>'+esc(b.isi)+'</p>'+(b.status==="menunggu"&&bolehTerbit()?'<button class="kecil terbit" onclick="terbitkan('+b.id+')">Terbitkan</button> ':"")+'<button class="kecil hapus" onclick="hapus(\'berita\','+b.id+')">Hapus</button></div>').join("")||'<div class="kartu">Belum ada berita.</div>';
-$("aList").innerHTML=data.agenda.map(a=>'<div class="item"><b>'+esc(a.judul)+'</b><small>'+esc(a.tanggal)+'</small><p>'+esc(a.keterangan)+'</p><button class="kecil hapus" onclick="hapus(\'agenda\','+a.id+')">Hapus</button></div>').join("")||'<div class="kartu">Belum ada agenda.</div>';
-$("pList").innerHTML=data.pengumuman.map(p=>'<div class="item"><b>'+esc(p.judul)+'</b><small>'+esc(p.tanggal)+'</small><p>'+esc(p.isi)+'</p><button class="kecil hapus" onclick="hapus(\'pengumuman\','+p.id+')">Hapus</button></div>').join("")||'<div class="kartu">Belum ada pengumuman.</div>';
-const s=data.statistik||{};$("sPenduduk").value=s.penduduk||"";$("sKK").value=s.kk||"";$("sLuas").value=s.luas||"";$("sDusun").value=s.dusun||"";
+const SUPABASE_URL = 'https://bmvqtxgozxfbjffjrnzj.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_9n9V2tPHEesmcbNKNgadeA_10xWH4rp';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+let currentUser = null;
+let currentRole = '';
+const $ = (id) => document.getElementById(id);
+function el(tag, className, text) { const n = document.createElement(tag); if (className) n.className = className; if (text != null) n.textContent = text; return n; }
+function setMsg(id, text, ok) { const m = $(id); if (!m) return; m.textContent = text || ''; m.className = 'msg ' + (ok ? 'ok' : 'err'); }
+function formatDate(v) { if (!v) return '-'; const d = new Date(v); return isNaN(d) ? String(v) : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }); }
+function rupiah(v) { return 'Rp' + Number(v || 0).toLocaleString('id-ID'); }
+function badge(text, kind) { return el('span', 'badge ' + (kind || ''), text); }
+function actionBtn(label, className, handler) { const b = el('button', className, label); b.type = 'button'; b.addEventListener('click', handler); return b; }
+async function fetchRole() {
+  const { data } = await sb.from('peran').select('peran').eq('user_id', currentUser.id).maybeSingle();
+  currentRole = data ? data.peran : '';
+  $('peranInfo').textContent = currentRole ? currentRole.replace('_', ' ') : 'Tanpa peran';
+  $('userInfo').textContent = currentUser.email;
+  $('akunInfo').textContent = 'Email: ' + currentUser.email + ' | Peran: ' + (currentRole || 'belum ditetapkan');
+  const terbitBtn = $('beritaTerbit');
+  if (currentRole === 'editor') { terbitBtn.disabled = true; terbitBtn.title = 'Editor hanya dapat menyimpan draft'; }
 }
+function showApp() { $('loginWrap').style.display = 'none'; $('app').classList.add('open'); }
+function showLogin() { $('app').classList.remove('open'); $('loginWrap').style.display = 'flex'; $('loginForm').hidden = false; $('recoveryForm').hidden = true; }
+async function enterDashboard() { await fetchRole(); showApp(); await refreshAll(); }
+sb.auth.onAuthStateChange(async (event, session) => {
+  if (event === 'PASSWORD_RECOVERY') { $('loginWrap').style.display = 'flex'; $('app').classList.remove('open'); $('loginForm').hidden = true; $('recoveryForm').hidden = false; return; }
+  if (session && session.user) { currentUser = session.user; if (!$('app').classList.contains('open')) await enterDashboard(); }
+  else if (event === 'SIGNED_OUT') { currentUser = null; showLogin(); }
+});
+(async () => { const { data } = await sb.auth.getSession(); if (data.session && data.session.user) { currentUser = data.session.user; await enterDashboard(); } })();
+$('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  setMsg('loginMsg', 'Memproses...', true);
+  const { data, error } = await sb.auth.signInWithPassword({ email: $('loginEmail').value.trim(), password: $('loginPassword').value });
+  if (error) { setMsg('loginMsg', 'Login gagal: email atau kata sandi salah.', false); return; }
+  currentUser = data.user;
+  setMsg('loginMsg', '', true);
+  await enterDashboard();
+});
+$('forgotBtn').addEventListener('click', async () => {
+  const email = $('loginEmail').value.trim();
+  if (!email) { setMsg('loginMsg', 'Isi email terlebih dahulu.', false); return; }
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + window.location.pathname });
+  setMsg('loginMsg', error ? 'Gagal mengirim email reset.' : 'Email reset kata sandi telah dikirim. Periksa kotak masuk email Anda.', !error);
+});
+$('recoveryForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if ($('newPassword').value !== $('newPassword2').value) { setMsg('recoveryMsg', 'Kata sandi baru tidak sama.', false); return; }
+  const { error } = await sb.auth.updateUser({ password: $('newPassword').value });
+  if (error) { setMsg('recoveryMsg', 'Gagal menyimpan kata sandi baru.', false); return; }
+  setMsg('recoveryMsg', 'Kata sandi berhasil diganti. Mengalihkan ke dasbor...', true);
+  const { data } = await sb.auth.getSession();
+  if (data.session) { currentUser = data.session.user; await enterDashboard(); }
+});
+$('logoutBtn').addEventListener('click', async () => { await sb.auth.signOut(); showLogin(); });
+document.querySelectorAll('#menu button').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#menu button').forEach((b) => b.classList.remove('aktif'));
+    btn.classList.add('aktif');
+    document.querySelectorAll('.panel').forEach((p) => p.classList.remove('aktif'));
+    $('panel-' + btn.dataset.panel).classList.add('aktif');
+    $('panelTitle').textContent = btn.textContent;
+  });
+});
+async function refreshCounts() {
+  const count = async (table, filter) => { let q = sb.from(table).select('id', { count: 'exact', head: true }); if (filter) q = filter(q); const { count: c } = await q; return c || 0; };
+  $('countBerita').textContent = await count('berita');
+  $('countSurat').textContent = await count('surat_online', (q) => q.eq('status', 'baru'));
+  $('countPengaduan').textContent = await count('pengaduan', (q) => q.eq('status', 'baru'));
+  $('countGaleri').textContent = await count('galeri');
+}
+const profilKeys = ['nama_gampong','kecamatan','kabupaten','provinsi','mukim','kode_kemendagri','kode_pos','penduduk','kepala_keluarga','luas_wilayah','dusun','nama_keuchik','telepon','email','jam_layanan','penduduk_catatan','alamat','sambutan_keuchik','visi','misi','sejarah'];
+async function loadProfil() {
+  const { data } = await sb.from('profil_gampong').select('kunci,nilai');
+  const map = {}; (data || []).forEach((r) => { map[r.kunci] = r.nilai; });
+  profilKeys.forEach((k) => { const input = $('pf_' + k); if (input) input.value = map[k] || ''; });
+}
+$('profilForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const rows = profilKeys.map((k) => ({ kunci: k, nilai: $('pf_' + k).value.trim() }));
+  const { error } = await sb.from('profil_gampong').upsert(rows, { onConflict: 'kunci' });
+  setMsg('globalMsg', error ? 'Gagal menyimpan profil.' : 'Profil gampong berhasil disimpan.', !error);
+});
+async function loadBerita() {
+  const { data } = await sb.from('berita').select('*').order('created_at', { ascending: false });
+  const wrap = $('beritaList'); wrap.textContent = '';
+  if (!data || !data.length) { wrap.appendChild(el('p', '', 'Belum ada berita.')); return; }
+  data.forEach((r) => {
+    const item = el('div', 'item');
+    const title = el('b', '', r.judul); title.appendChild(badge(r.status, r.status === 'terbit' ? 'ok' : 'gold')); item.appendChild(title);
+    item.appendChild(el('small', '', formatDate(r.created_at)));
+    item.appendChild(el('p', '', r.isi || ''));
+    const aksi = el('div', 'aksi');
+    aksi.appendChild(actionBtn('Edit', 'btn-soft', () => { $('beritaId').value = r.id; $('beritaJudul').value = r.judul; $('beritaFoto').value = r.foto_url || ''; $('beritaIsi').value = r.isi || ''; window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+    if (r.status !== 'terbit' && currentRole !== 'editor') aksi.appendChild(actionBtn('Terbitkan', 'btn', async () => { await sb.from('berita').update({ status: 'terbit' }).eq('id', r.id); await loadBerita(); }));
+    aksi.appendChild(actionBtn('Hapus', 'btn-danger', async () => { if (confirm('Hapus berita ini?')) { await sb.from('berita').delete().eq('id', r.id); await loadBerita(); await refreshCounts(); } }));
+    item.appendChild(aksi); wrap.appendChild(item);
+  });
+}
+async function saveBerita(status) {
+  const payload = { judul: $('beritaJudul').value.trim(), isi: $('beritaIsi').value.trim(), foto_url: $('beritaFoto').value.trim(), status };
+  if (!payload.judul) { setMsg('beritaMsg', 'Judul wajib diisi.', false); return; }
+  const id = $('beritaId').value;
+  const res = id ? await sb.from('berita').update(payload).eq('id', id) : await sb.from('berita').insert(payload);
+  if (res.error) { setMsg('beritaMsg', 'Gagal menyimpan berita.', false); return; }
+  setMsg('beritaMsg', status === 'terbit' ? 'Berita berhasil diterbitkan.' : 'Draft berita berhasil disimpan.', true);
+  $('beritaForm').reset(); $('beritaId').value = '';
+  await loadBerita(); await refreshCounts();
+}
+$('beritaDraft').addEventListener('click', () => saveBerita('draft'));
+$('beritaTerbit').addEventListener('click', () => saveBerita('terbit'));
+$('beritaBatal').addEventListener('click', () => { $('beritaForm').reset(); $('beritaId').value = ''; });
+async function loadAgenda() {
+  const { data } = await sb.from('agenda').select('*').order('tanggal', { ascending: true });
+  const wrap = $('agendaList'); wrap.textContent = '';
+  if (!data || !data.length) { wrap.appendChild(el('p', '', 'Belum ada agenda.')); return; }
+  data.forEach((r) => { const item = el('div', 'item'); item.appendChild(el('b', '', r.judul)); item.appendChild(el('small', '', formatDate(r.tanggal))); item.appendChild(el('p', '', r.keterangan || '')); const aksi = el('div', 'aksi'); aksi.appendChild(actionBtn('Edit', 'btn-soft', () => { $('agendaId').value = r.id; $('agendaJudul').value = r.judul; $('agendaTanggal').value = r.tanggal || ''; $('agendaKeterangan').value = r.keterangan || ''; })); aksi.appendChild(actionBtn('Hapus', 'btn-danger', async () => { if (confirm('Hapus agenda ini?')) { await sb.from('agenda').delete().eq('id', r.id); await loadAgenda(); } })); item.appendChild(aksi); wrap.appendChild(item); });
+}
+$('agendaForm').addEventListener('submit', async (e) => { e.preventDefault(); const payload = { judul: $('agendaJudul').value.trim(), tanggal: $('agendaTanggal').value || null, keterangan: $('agendaKeterangan').value.trim() }; const id = $('agendaId').value; const res = id ? await sb.from('agenda').update(payload).eq('id', id) : await sb.from('agenda').insert(payload); setMsg('globalMsg', res.error ? 'Gagal menyimpan agenda.' : 'Agenda berhasil disimpan.', !res.error); if (!res.error) { $('agendaForm').reset(); $('agendaId').value = ''; await loadAgenda(); } });
+$('agendaBatal').addEventListener('click', () => { $('agendaForm').reset(); $('agendaId').value = ''; });
+async function loadPengumuman() {
+  const { data } = await sb.from('pengumuman').select('*').order('created_at', { ascending: false });
+  const wrap = $('pengumumanList'); wrap.textContent = '';
+  if (!data || !data.length) { wrap.appendChild(el('p', '', 'Belum ada pengumuman.')); return; }
+  data.forEach((r) => { const item = el('div', 'item'); item.appendChild(el('b', '', r.judul)); item.appendChild(el('small', '', formatDate(r.created_at))); item.appendChild(el('p', '', r.isi || '')); const aksi = el('div', 'aksi'); aksi.appendChild(actionBtn('Edit', 'btn-soft', () => { $('pengumumanId').value = r.id; $('pengumumanJudul').value = r.judul; $('pengumumanIsi').value = r.isi || ''; })); aksi.appendChild(actionBtn('Hapus', 'btn-danger', async () => { if (confirm('Hapus pengumuman ini?')) { await sb.from('pengumuman').delete().eq('id', r.id); await loadPengumuman(); } })); item.appendChild(aksi); wrap.appendChild(item); });
+}
+$('pengumumanForm').addEventListener('submit', async (e) => { e.preventDefault(); const payload = { judul: $('pengumumanJudul').value.trim(), isi: $('pengumumanIsi').value.trim() }; const id = $('pengumumanId').value; const res = id ? await sb.from('pengumuman').update(payload).eq('id', id) : await sb.from('pengumuman').insert(payload); setMsg('globalMsg', res.error ? 'Gagal menyimpan pengumuman.' : 'Pengumuman berhasil disimpan.', !res.error); if (!res.error) { $('pengumumanForm').reset(); $('pengumumanId').value = ''; await loadPengumuman(); } });
+$('pengumumanBatal').addEventListener('click', () => { $('pengumumanForm').reset(); $('pengumumanId').value = ''; });
+async function loadApbdes() {
+  const { data } = await sb.from('apbdes').select('*').order('tahun', { ascending: false });
+  const wrap = $('apbdesList'); wrap.textContent = '';
+  const totalP = (data || []).reduce((s, r) => s + Number(r.pendapatan || 0), 0);
+  const totalB = (data || []).reduce((s, r) => s + Number(r.belanja || 0), 0);
+  $('apbdesTotal').textContent = 'Total pendapatan: ' + rupiah(totalP) + ' | Total belanja: ' + rupiah(totalB);
+  if (!data || !data.length) { wrap.appendChild(el('p', '', 'Belum ada data APBGampong.')); return; }
+  data.forEach((r) => { const item = el('div', 'item'); item.appendChild(el('b', '', r.bidang + (r.tahun ? ' (' + r.tahun + ')' : ''))); item.appendChild(el('p', '', 'Pendapatan: ' + rupiah(r.pendapatan) + ' | Belanja: ' + rupiah(r.belanja))); const aksi = el('div', 'aksi'); aksi.appendChild(actionBtn('Edit', 'btn-soft', () => { $('apbdesId').value = r.id; $('apbdesBidang').value = r.bidang; $('apbdesTahun').value = r.tahun || ''; $('apbdesPendapatan').value = r.pendapatan || 0; $('apbdesBelanja').value = r.belanja || 0; })); aksi.appendChild(actionBtn('Hapus', 'btn-danger', async () => { if (confirm('Hapus data APBGampong ini?')) { await sb.from('apbdes').delete().eq('id', r.id); await loadApbdes(); } })); item.appendChild(aksi); wrap.appendChild(item); });
+}
+$('apbdesForm').addEventListener('submit', async (e) => { e.preventDefault(); const payload = { bidang: $('apbdesBidang').value.trim(), tahun: Number($('apbdesTahun').value) || null, pendapatan: Number($('apbdesPendapatan').value) || 0, belanja: Number($('apbdesBelanja').value) || 0 }; const id = $('apbdesId').value; const res = id ? await sb.from('apbdes').update(payload).eq('id', id) : await sb.from('apbdes').insert(payload); setMsg('globalMsg', res.error ? 'Gagal menyimpan APBGampong.' : 'APBGampong berhasil disimpan.', !res.error); if (!res.error) { $('apbdesForm').reset(); $('apbdesId').value = ''; await loadApbdes(); } });
+$('apbdesBatal').addEventListener('click', () => { $('apbdesForm').reset(); $('apbdesId').value = ''; });
+async function loadGaleri() {
+  const { data } = await sb.from('galeri').select('*').order('created_at', { ascending: false });
+  const wrap = $('galeriList'); wrap.textContent = '';
+  if (!data || !data.length) { wrap.appendChild(el('p', '', 'Belum ada foto galeri.')); return; }
+  data.forEach((r) => { const item = el('div', 'item'); if (r.foto_url && /^https:\/\//i.test(r.foto_url)) { const img = document.createElement('img'); img.className = 'thumb'; img.src = r.foto_url; img.alt = r.judul || ''; item.appendChild(img); } item.appendChild(el('b', '', r.judul || 'Foto')); const aksi = el('div', 'aksi'); aksi.appendChild(actionBtn('Hapus', 'btn-danger', async () => { if (!confirm('Hapus foto ini?')) return; await sb.from('galeri').delete().eq('id', r.id); await loadGaleri(); await refreshCounts(); })); item.appendChild(aksi); wrap.appendChild(item); });
+}
+$('galeriForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const file = $('galeriFile').files[0];
+  if (!file) return;
+  setMsg('galeriMsg', 'Mengunggah foto...', true);
+  const safeName = file.name.toLowerCase().replace(/[^a-z0-9.]+/g, '-');
+  const path = Date.now() + '-' + safeName;
+  const up = await sb.storage.from('galeri').upload(path, file, { upsert: false });
+  if (up.error) { setMsg('galeriMsg', 'Gagal mengunggah foto.', false); return; }
+  const { data: pub } = sb.storage.from('galeri').getPublicUrl(path);
+  const ins = await sb.from('galeri').insert({ judul: $('galeriJudul').value.trim(), foto_url: pub.publicUrl });
+  if (ins.error) { setMsg('galeriMsg', 'Foto terunggah tetapi gagal disimpan ke galeri.', false); return; }
+  setMsg('galeriMsg', 'Foto berhasil ditambahkan ke galeri.', true);
+  $('galeriForm').reset();
+  await loadGaleri(); await refreshCounts();
+});
+function statusSelect(current, options, onChange) {
+  const sel = document.createElement('select');
+  options.forEach((opt) => { const o = el('option', '', opt); o.value = opt; if (opt === current) o.selected = true; sel.appendChild(o); });
+  sel.addEventListener('change', () => onChange(sel.value));
+  return sel;
+}
+async function loadSurat() {
+  const { data } = await sb.from('surat_online').select('*').order('created_at', { ascending: false });
+  const wrap = $('suratList'); wrap.textContent = '';
+  if (!data || !data.length) { wrap.appendChild(el('p', '', 'Belum ada surat online masuk.')); return; }
+  data.forEach((r) => { const item = el('div', 'item'); const t = el('b', '', r.nama); t.appendChild(badge(r.status, r.status === 'baru' ? 'gold' : 'ok')); item.appendChild(t); item.appendChild(el('small', '', formatDate(r.created_at) + ' | NIK: ' + (r.nik || '-') + ' | ' + (r.jenis_surat || '-'))); item.appendChild(el('p', '', r.keperluan || '')); const label = el('label', '', 'Ubah status'); item.appendChild(label); item.appendChild(statusSelect(r.status, ['baru', 'diproses', 'selesai', 'ditolak'], async (v) => { await sb.from('surat_online').update({ status: v }).eq('id', r.id); await loadSurat(); await refreshCounts(); })); wrap.appendChild(item); });
+}
+async function loadPengaduan() {
+  const { data } = await sb.from('pengaduan').select('*').order('created_at', { ascending: false });
+  const wrap = $('pengaduanList'); wrap.textContent = '';
+  if (!data || !data.length) { wrap.appendChild(el('p', '', 'Belum ada pengaduan masuk.')); return; }
+  data.forEach((r) => { const item = el('div', 'item'); const t = el('b', '', r.nama); t.appendChild(badge(r.status, r.status === 'baru' ? 'gold' : 'ok')); item.appendChild(t); item.appendChild(el('small', '', formatDate(r.created_at))); item.appendChild(el('p', '', r.isi || '')); item.appendChild(el('label', '', 'Ubah status')); item.appendChild(statusSelect(r.status, ['baru', 'diproses', 'selesai'], async (v) => { await sb.from('pengaduan').update({ status: v }).eq('id', r.id); await loadPengaduan(); await refreshCounts(); })); wrap.appendChild(item); });
+}
+$('passwordForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if ($('akunPassword').value !== $('akunPassword2').value) { setMsg('akunMsg', 'Kata sandi baru tidak sama.', false); return; }
+  const { error } = await sb.auth.updateUser({ password: $('akunPassword').value });
+  setMsg('akunMsg', error ? 'Gagal mengganti kata sandi.' : 'Kata sandi berhasil diganti.', !error);
+  if (!error) $('passwordForm').reset();
+});
+$('resetEmailBtn').addEventListener('click', async () => {
+  const { error } = await sb.auth.resetPasswordForEmail(currentUser.email, { redirectTo: window.location.origin + window.location.pathname });
+  setMsg('akunMsg', error ? 'Gagal mengirim email reset.' : 'Email reset kata sandi telah dikirim ke ' + currentUser.email + '.', !error);
+});
+async function refreshAll() { await refreshCounts(); await loadProfil(); await loadBerita(); await loadAgenda(); await loadPengumuman(); await loadApbdes(); await loadGaleri(); await loadSurat(); await loadPengaduan(); }
 </script>
 </body>
 </html>
