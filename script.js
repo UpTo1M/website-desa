@@ -86,3 +86,19 @@ if ('IntersectionObserver' in window && !reduceMotion) {
   counters.forEach(animateCount);
   bars.forEach(animateBar);
 }
+
+(function(){
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var data=null;try{data=JSON.parse(localStorage.getItem("rd_site"))}catch(e){}
+if(!data)return;
+var bl=document.getElementById("beritaList");
+if(bl&&data.berita){var terbit=data.berita.filter(function(b){return b.status==="terbit"});if(terbit.length){bl.innerHTML=terbit.slice(0,6).map(function(b){return '<article class="card"><div class="thumb">Berita</div><small>'+esc(b.tanggal)+'</small><h3>'+esc(b.judul)+'</h3><p>'+esc(b.isi)+'</p></article>'}).join("")}}
+var al=document.getElementById("agendaList");
+if(al&&data.agenda&&data.agenda.length){al.innerHTML=data.agenda.slice(0,8).map(function(a){return "<li><b>"+esc(a.tanggal||"")+"</b> "+esc(a.judul)+(a.keterangan?" - "+esc(a.keterangan):"")+"</li>"}).join("")}
+var pl=document.getElementById("pengumumanList");
+if(pl&&data.pengumuman&&data.pengumuman.length){pl.innerHTML=data.pengumuman.slice(0,6).map(function(p){return '<article class="card"><small>'+esc(p.tanggal)+'</small><h3>'+esc(p.judul)+'</h3><p>'+esc(p.isi)+'</p></article>'}).join("")}
+var s=data.statistik||{};
+function isiStat(sel,nilai){var el=document.querySelector(sel);if(el&&nilai){el.textContent=nilai;el.classList.remove("pending")}}
+var stats=document.querySelectorAll(".stats b");
+if(stats.length>=4){if(s.penduduk){stats[0].textContent=s.penduduk;stats[0].removeAttribute("data-count")}isiStat(".stats div:nth-child(2) b",s.kk);isiStat(".stats div:nth-child(3) b",s.luas);isiStat(".stats div:nth-child(4) b",s.dusun)}
+})();
