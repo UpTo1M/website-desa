@@ -93,8 +93,8 @@ function safeImg(src, alt) {
   return img;
 }
 
-async function loadProfil() {
-  const rows = await sbGet('profil_gampong?select=kunci,nilai');
+function sanitizeHtml(html) { const doc = new DOMParser().parseFromString(html || '', 'text/html'); const allowed = { B: 'B', STRONG: 'B', I: 'I', EM: 'I', UL: 'UL', OL: 'OL', LI: 'LI', P: 'P', BR: 'BR', A: 'A' }; function clean(node) { const frag = document.createDocumentFragment(); node.childNodes.forEach((child) => { if (child.nodeType === 3) { frag.appendChild(document.createTextNode(child.textContent)); return; } if (child.nodeType !== 1) return; const tag = allowed[child.tagName]; if (!tag) { frag.appendChild(clean(child)); return; } if (tag === 'BR') { frag.appendChild(document.createElement('br')); return; } const out = document.createElement(tag.toLowerCase()); if (tag === 'A') { const href = child.getAttribute('href') || ''; if (/^https:\/\//i.test(href)) { out.setAttribute('href', href); out.setAttribute('rel', 'noopener noreferrer'); out.setAttribute('target', '_blank'); } } out.appendChild(clean(child)); frag.appendChild(out); }); return frag; } const holder = document.createElement('div'); holder.appendChild(clean(doc.body)); return holder.innerHTML; } async function loadProfil() {
+  async function loadProfil() { const rows = await sbGet('profil_gampong?select=kunci,nilai');
   const map = {};
   rows.forEach((r) => { map[r.kunci] = r.nilai; });
   document.querySelectorAll('[data-profil]').forEach((node) => {
@@ -134,7 +134,7 @@ async function loadBerita() {
     const body = el('div');
     body.appendChild(el('small', '', formatDate(r.created_at)));
     body.appendChild(el('h3', '', r.judul));
-    body.appendChild(el('p', '', r.isi || ''));
+    const isiBox = el('div', 'rich-text'); isiBox.innerHTML = sanitizeHtml(r.isi || ''); body.appendChild(isiBox);
     card.appendChild(body);
     wrap.appendChild(card);
   });
