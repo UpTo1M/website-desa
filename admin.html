@@ -257,7 +257,7 @@ $('forgotBtn').addEventListener('click', async () => {
   const email = $('loginEmail').value.trim();
   if (!email) { setMsg('loginMsg', 'Isi email terlebih dahulu.', false); return; }
   const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + window.location.pathname });
-  setMsg('loginMsg', error ? 'Gagal mengirim email reset.' : 'Email reset kata sandi telah dikirim. Periksa kotak masuk email Anda.', !error);
+  if (error) { setMsg('loginMsg', 'Gagal mengirim kode reset: ' + error.message, false); return; } $('codeEmail').value = email; $('loginForm').hidden = true; $('recoveryForm').hidden = true; $('codeForm').hidden = false; setMsg('codeMsg', 'Kode reset telah dikirim ke email Anda. Masukkan kode 6 digit dan kata sandi baru.', true);
 });
 $('recoveryForm').addEventListener('submit', async (e) => {
   e.preventDefault();
